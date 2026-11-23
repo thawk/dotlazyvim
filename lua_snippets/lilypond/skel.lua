@@ -49,8 +49,10 @@ return {
 }
 "@1?Notes" = \movableDo \"@1?NotesMovable" \"@1?NotesFixed"
 
-"@1?MelodyC" = \"@1?NotesMovable"
-"@1?Melody" = \"@1?NotesFixed"
+"@1?MelodyMovable" = \"@1?NotesMovable"
+"@1?MelodyFixed" = \"@1?NotesFixed"
+
+"@1?Melody" = \movableDo \"@1?MelodyMovable" \"@1?MelodyFixed"
 
 ]],
       {
@@ -133,7 +135,7 @@ melody = \relative @4?
 }
 "@1?Notes" = \movableDo \"@1?NotesMovable" \"@1?NotesFixed"
 
-"@1?MelodyC" =
+"@1?MelodyMovable" =
 {
 	\transpose @6? c {
 		@x2?
@@ -141,12 +143,14 @@ melody = \relative @4?
 	}
 }
 
-"@1?Melody" =
+"@1?MelodyFixed" =
 {
 	\transpose c \"@1?Key" {
-		\"@1?MelodyC"
+		\"@1?MelodyMovable"
 	}
 }
+
+"@1?Melody" = \movableDo \"@1?MelodyMovable" \"@1?MelodyFixed"
 
 ]],
       {
@@ -567,7 +571,10 @@ grayVoice = {
 }
 "@1?Notes" = \movableDo \"@1?NotesMovable" \"@1?NotesFixed"
 
-"@1?Melody" = \"@1?NotesFixed"
+"@1?MelodyMovable" = \"@1?NotesMovable"
+"@1?MelodyFixed" = \"@1?NotesFixed"
+
+"@1?Melody" = \movableDo \"@1?MelodyMovable" \"@1?MelodyFixed"
 
 ]],
       {
